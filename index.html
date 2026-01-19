@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usha Rani Traders</title>
+  <link rel="stylesheet" href="billing.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>🍫 Usha Rani Traders</h1>
+    <div class="header-buttons">
+      <button class="btn-secondary" onclick="showReports()">📊 Reports</button>
+      <button class="btn-secondary" onclick="showManageMenu()">⚙️ Manage Menu</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- MENU -->
+    <div class="menu">
+      <h3>Menu - Click to Add</h3>
+      <div id="menuItems" class="menu-grid"></div>
+    </div>
+
+    <!-- BILL -->
+    <div class="bill">
+      <h3>Customer Details</h3>
+      <input id="custName" placeholder="Customer Name">
+      <textarea id="custAddress" placeholder="Address"></textarea>
+      <input id="custGST" placeholder="GST No (optional)" oninput="renderCart()">
+
+      <h3>Cart</h3>
+      <div class="quick-add-item">
+        <input type="text" id="quickItemName" placeholder="Quick Add: Item Name" 
+               style="width: 48%; display: inline-block; margin-right: 2%;"
+               onkeypress="if(event.key === 'Enter') document.getElementById('quickItemPrice').focus()">
+        <input type="number" id="quickItemPrice" placeholder="Price" step="0.01" min="0" 
+               style="width: 48%; display: inline-block;"
+               onkeypress="if(event.key === 'Enter') quickAddItem()">
+        <button class="btn-primary" onclick="quickAddItem()" style="width: 100%; margin-top: 5px;">➕ Add Item to Cart</button>
+      </div>
+      <div class="cart-table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price (Editable)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cartTable"></tbody>
+        </table>
+      </div>
+
+      <div class="bill-summary">
+        <p><b>Subtotal:</b> ₹<span id="subtotal">0</span></p>
+        <div class="gst-controls">
+          <label><b>GST %:</b></label>
+          <input type="number" id="gstPercentage" value="5" min="0" max="100" step="0.1" 
+                 style="width: 80px; display: inline-block; margin: 0 10px;"
+                 onchange="updateGSTPercentage()" oninput="updateGSTPercentage()">
+          <label><b>GST Amount:</b></label>
+          <input type="number" id="gstAmount" value="0" min="0" step="0.01" 
+                 style="width: 100px; display: inline-block; margin: 0 10px;"
+                 onchange="updateGSTAmount()" oninput="updateGSTAmount()">
+          <span id="gst">₹0.00</span>
+        </div>
+        <p class="total-amount"><b>Total:</b> ₹<span id="total">0</span></p>
+      </div>
+
+      <button class="btn-success" onclick="showQRCode()">💳 Pay Now (QR)</button>
+      <button class="btn-primary" onclick="printBill()">🖨️ Print Bill</button>
+      <button class="btn-danger" onclick="clearCart()">🗑️ Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- Modal: QR Code -->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('qrModal')">&times;</span>
+      <h3>Scan to Pay</h3>
+      <div id="qrcode"></div>
+      <p>Amount: ₹<span id="qrAmount">0</span></p>
+      <button class="btn-success" onclick="confirmPayment()">Confirm Payment</button>
+    </div>
+  </div>
+
+  <!-- Modal: Manage Menu -->
+  <div id="menuModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('menuModal')">&times;</span>
+      <h3>Manage Menu</h3>
+      <div class="form-group">
+        <input type="text" id="menuName" placeholder="Item Name">
+        <input type="number" id="menuPrice" placeholder="Price">
+        <input type="text" id="menuImage" placeholder="Image URL (optional)">
+        <button class="btn-primary" onclick="addMenuItem()">Add Item</button>
+      </div>
+      <div id="menuList" class="menu-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Reports -->
+  <div id="reportsModal" class="modal">
+    <div class="modal-content large">
+      <span class="close" onclick="closeModal('reportsModal')">&times;</span>
+      <h3>Sales Reports</h3>
+      <div class="report-tabs">
+        <button class="tab-btn active" onclick="showReport('daily')">Daily</button>
+        <button class="tab-btn" onclick="showReport('weekly')">Weekly</button>
+        <button class="tab-btn" onclick="showReport('monthly')">Monthly</button>
+      </div>
+      <div id="reportContent" class="report-content"></div>
+    </div>
+  </div>
+
+  <script src="billing.js"></script>
+</body>
+</html>
